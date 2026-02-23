@@ -1,0 +1,15 @@
+{
+    "name": "EEJ System App",
+    "short_name": "EEJ",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#ffffff",
+    "icons": [
+        {
+            "src": "/eej-icon-v1.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

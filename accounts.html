@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/public/eej-icon-v1.png" />
+    <link rel="apple-touch-icon" href="/public/eej-icon-v1.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>EEJ Accounts</title>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar">
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/inventory.html">Inventory</a>
+            <a href="/reader.html">Reading</a>
+            <a href="/reports.html">Reports</a>
+            <a href="/accounts.html" id="nav-accounts" style="display: none;">Accounts</a>
+            <a href="/settings.html" id="nav-settings" style="display: none;">Settings</a>
+            <a href="#" id="logoutBtn" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">Logout</a>
+        </nav>
+        <div id="overlay"></div>
+
+        <!-- Dashboard Header -->
+        <header class="dashboard-header">
+            <button class="menu-btn">
+                <img src="/uploads/menu.png" alt="Menu">
+            </button>
+            <h1 class="dashboard-title">Manage Accounts</h1>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="dashboard-content" style="max-width: 1200px; width: 95%;">
+            <!-- Content will go here -->
+            <!-- Operators Table -->
+            <div class="table-container"
+                style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); overflow-x: auto;">
+                <h3 style="margin-bottom: 15px; color: #333;">Registered Operators</h3>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #f8f9fa; text-align: left;">
+                            <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Name</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Email</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Role</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Status</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-operators">
+                        <!-- Rows injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

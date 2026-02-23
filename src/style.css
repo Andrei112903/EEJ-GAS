@@ -1,0 +1,487 @@
+:root {
+  --primary-blue: #100b9f;
+  /* Deep blue from image */
+  --accent-yellow: #e8e618;
+  /* Bright yellow */
+  --bg-gray: #e6e6e6;
+  --text-black: #000000;
+  --input-border: #bfbfbf;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  /* Standard readable font */
+  background-color: #ffffff;
+  /* White background for the page */
+  display: flex;
+  min-height: 100vh;
+  /* Removed justify-content: center and align-items: center; let #app handle it */
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  /* Ensure full height */
+  display: flex;
+  flex-direction: column;
+  /* Explicitly column to stack header and content */
+  /* justify-content: center; REMOVED to prevent centering everything vertically by default */
+}
+
+/* Helper to center login/register if needed, or rely on margin: auto in .login-container if we wanted. 
+   Currently login-container uses flex on body to center? 
+   No, body has justify-content: center.
+   If #app is width 100%, body centers #app.
+   Inside #app, if we want login card centered, we need align-items: center and justify-content: center.
+   BUT Dashboard needs align-items: stretch (default) or normal. 
+   
+   Let's make a specific rule:
+   For Login, we want centering.
+   For Dashboard, we want top aligned.
+   
+   Since we can't easily switch classes on #app without JS edits in all files, 
+   let's rely on the fact that Dashboard has .dashboard-header and .dashboard-content.
+   We can make #app generic column, and let .login-container use margin: auto to center itself?
+   Or just keep #app as is and add margin: auto to .login-container!
+*/
+
+.login-container {
+  margin: auto;
+  /* This will center it vertically and horizontally in a flex column container if it has height */
+  background-color: var(--bg-gray);
+  /* Grey card background */
+  width: 100%;
+  max-width: 400px;
+  padding: 3rem 2rem;
+  /* Increased vertical padding needed for the look */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  /* Subtle shadow for depth */
+  border-radius: 4px;
+  /* Slight rounding if desired, or keep square */
+}
+
+/* Branding */
+.brand-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+  position: relative;
+  width: 100%;
+}
+
+.brand-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #6a5acd;
+  /* Light purple/blue icon color */
+  width: 40px;
+  height: 40px;
+}
+
+.brand-text {
+  text-align: center;
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.text-eej {
+  font-size: 2.5rem;
+  color: var(--primary-blue);
+  letter-spacing: 2px;
+}
+
+.text-retailing {
+  font-size: 1.8rem;
+  color: var(--primary-blue);
+  margin-top: -5px;
+  /* Tight stacking */
+}
+
+.text-gas {
+  font-size: 2rem;
+  color: var(--accent-yellow);
+  text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3);
+  /* Slight definition for yellow on gray */
+  margin-top: -2px;
+}
+
+/* Title */
+.form-title {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 2rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+/* Form */
+.login-form {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: var(--text-black);
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--input-border);
+  font-size: 1rem;
+  background: white;
+  outline: none;
+  border-radius: 0;
+  /* consistent flat look */
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--primary-blue);
+}
+
+.btn-signin {
+  width: 100%;
+  padding: 0.85rem;
+  background-color: var(--primary-blue);
+  color: var(--accent-yellow);
+  font-weight: bold;
+  font-size: 1.1rem;
+  border: none;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-signin:hover {
+  opacity: 0.9;
+}
+
+/* Footer */
+.footer-link {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: var(--primary-blue);
+}
+
+/* Dashboard Styles */
+.dashboard-header {
+  background: white;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  /* More horizontal padding */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-bottom: 1px solid #eee;
+  /* Subtle separator */
+  margin-bottom: 1.5rem;
+}
+
+.menu-btn {
+  position: absolute;
+  left: 1.5rem;
+  background-color: #100b9f;
+  /* Deep Blue matching cards */
+  border: none;
+  border-radius: 8px;
+  width: 40px;
+  /* Slightly smaller/tighter */
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.menu-btn img {
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1);
+}
+
+.dashboard-title {
+  color: #e8ec1d;
+  /* Bright Yellow */
+  font-family: 'Arial', sans-serif;
+  font-weight: bold;
+  font-size: 1.8rem;
+  /* Slightly larger */
+  text-transform: capitalize;
+  /* Proper text outline using stroke */
+  -webkit-text-stroke: 1px #9acd32;
+  /* Yellow-green outline */
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0.5px;
+  /* Keep shadow for depth if needed, or remove if stroke is sufficient. Image seems to have stroke. */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-content {
+  width: 100%;
+  max-width: 500px;
+  /* Tighter layout like mobile view */
+  margin: 0 auto;
+  /* Center content */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0 1rem;
+}
+
+.dashboard-card {
+  background: white;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  padding: 1rem 1.2rem;
+  /* Balanced padding */
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  /* Very subtle shadow */
+}
+
+.card-icon {
+  background-color: #100b9f;
+  /* Deep Blue Branding */
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  /* Slightly tighter radius than card */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon img {
+  width: 36px;
+  /* Slightly larger icon inside box */
+  height: 36px;
+  object-fit: contain;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-info h3 {
+  font-size: 0.9rem;
+  color: #000;
+  /* Pure black */
+  margin-bottom: 0.3rem;
+  font-weight: normal;
+  white-space: nowrap;
+  /* Prevent wrapping if possible */
+}
+
+.card-info .card-value {
+  font-size: 1.1rem;
+  font-weight: 900;
+  /* Extra bold */
+  margin: 0;
+  color: #000;
+  text-transform: uppercase;
+  /* "LITERS 0 / PESOS 0.00" style */
+}
+
+/* Action Button (Plus Icon) */
+.action-btn {
+  margin-left: auto;
+  /* Push to the right */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn img {
+  width: 40px;
+  /* Adjust based on image, ref looks like a solid green circle with plus */
+  height: 40px;
+  /* Assuming plus.png is the green circle icon. If it's just a plus, we might need to style a div.
+     Based on "uploads", user likely has the exact icon. */
+  object-fit: contain;
+}
+
+/* Reading Card Styles */
+.reading-card {
+  background: white;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.reading-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.reading-header h3 {
+  font-size: 1.2rem;
+  color: #000;
+  font-weight: normal;
+}
+
+.reading-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9rem;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+
+.reading-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #777;
+  /* Darker border like image */
+  border-radius: 4px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.reading-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.reading-footer p {
+  font-size: 1.1rem;
+  color: #000;
+  margin: 0;
+}
+
+.read-btn {
+  background-color: #100b9f;
+  /* Deep Blue */
+  color: #e8ec1d;
+  /* Yellow Text */
+  border: none;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 4px;
+  /* Slight rounding or square? Image looks slightly rounded/square. */
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Navigation Sidebar */
+#sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px;
+  /* Hidden by default */
+  width: 250px;
+  height: 100vh;
+  background-color: var(--primary-blue);
+  color: white;
+  transition: left 0.3s ease;
+  z-index: 1000;
+  padding-top: 60px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+#sidebar.active {
+  left: 0;
+}
+
+#sidebar a {
+  padding: 15px 25px;
+  text-decoration: none;
+  font-size: 1.2rem;
+  color: white;
+  display: block;
+  transition: 0.3s;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#sidebar a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--accent-yellow);
+}
+
+/* Overlay to click-to-close */
+#overlay {
+  display: none;
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  /* Semi-transparent black */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  /* Above everything */
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  text-align: left;
+}

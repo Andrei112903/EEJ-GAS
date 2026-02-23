@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/public/eej-icon-v1.png" />
+    <link rel="apple-touch-icon" href="/public/eej-icon-v1.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>EEJ Reading</title>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar">
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/inventory.html">Inventory</a>
+            <a href="/reader.html">Reading</a>
+            <a href="/reports.html">Reports</a>
+            <a href="/accounts.html" id="nav-accounts" style="display: none;">Accounts</a>
+            <a href="/settings.html" id="nav-settings" style="display: none;">Settings</a>
+            <a href="#" id="logoutBtn" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">Logout</a>
+        </nav>
+        <div id="overlay"></div>
+
+        <!-- Dashboard Header (Reused style) -->
+        <header class="dashboard-header">
+            <button class="menu-btn">
+                <img src="/uploads/menu.png" alt="Menu">
+            </button>
+            <h1 class="dashboard-title">Reading</h1>
+
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="dashboard-content">
+
+            <!-- Reading Premium Card -->
+            <div class="reading-card">
+                <div class="reading-header">
+                    <div class="card-icon blue-bg">
+                        <!-- Premium -> Red (Forced) -->
+                        <img src="/uploads/fuel.png" alt="Premium"
+                            style="filter: sepia(100%) saturate(500%) hue-rotate(320deg);">
+                    </div>
+                    <h3>Reading Premium 1</h3>
+                </div>
+
+                <div class="reading-inputs">
+                    <div class="input-group">
+                        <label>Before</label>
+                        <input type="number" id="premium-before" class="reading-input">
+                    </div>
+                    <div class="input-group">
+                        <label>After</label>
+                        <input type="number" id="premium-after" class="reading-input">
+                    </div>
+                </div>
+
+                <div class="reading-footer">
+                    <p id="premium-result">Total Liters Deducted: 0</p>
+                    <button id="btn-read-premium" class="read-btn">Read</button>
+                    <a href="#" id="btn-undo-premium"
+                        style="color: red; font-size: 0.8rem; text-decoration: underline; margin-left: 10px;">Undo
+                        Last</a>
+                </div>
+            </div>
+
+            <!-- Reading Premium 2 Card -->
+            <div class="reading-card">
+                <div class="reading-header">
+                    <div class="card-icon blue-bg">
+                        <!-- Premium -> Red (Forced) -->
+                        <img src="/uploads/fuel.png" alt="Premium 2"
+                            style="filter: sepia(100%) saturate(500%) hue-rotate(320deg);">
+                    </div>
+                    <h3>Reading Premium 2</h3>
+                </div>
+
+                <div class="reading-inputs">
+                    <div class="input-group">
+                        <label>Before</label>
+                        <input type="number" id="premium2-before" class="reading-input">
+                    </div>
+                    <div class="input-group">
+                        <label>After</label>
+                        <input type="number" id="premium2-after" class="reading-input">
+                    </div>
+                </div>
+
+                <div class="reading-footer">
+                    <p id="premium2-result">Total Liters Deducted: 0</p>
+                    <button id="btn-read-premium2" class="read-btn">Read</button>
+                    <a href="#" id="btn-undo-premium2"
+                        style="color: red; font-size: 0.8rem; text-decoration: underline; margin-left: 10px;">Undo
+                        Last</a>
+                </div>
+            </div>
+
+            <!-- Reading Unleaded Card -->
+            <div class="reading-card">
+                <div class="reading-header">
+                    <div class="card-icon blue-bg">
+                        <!-- Unleaded -> Green (Forced) -->
+                        <img src="/uploads/fuel.png" alt="Unleaded"
+                            style="filter: sepia(100%) saturate(500%) hue-rotate(70deg);">
+                    </div>
+                    <h3>Reading Unleaded</h3>
+                </div>
+
+                <div class="reading-inputs">
+                    <div class="input-group">
+                        <label>Before</label>
+                        <input type="number" id="unleaded-before" class="reading-input">
+                    </div>
+                    <div class="input-group">
+                        <label>After</label>
+                        <input type="number" id="unleaded-after" class="reading-input">
+                    </div>
+                </div>
+
+                <div class="reading-footer">
+                    <p id="unleaded-result">Total Liters Deducted: 0</p>
+                    <button id="btn-read-unleaded" class="read-btn">Read</button>
+                    <a href="#" id="btn-undo-unleaded"
+                        style="color: red; font-size: 0.8rem; text-decoration: underline; margin-left: 10px;">Undo
+                        Last</a>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

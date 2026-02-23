@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/public/eej-icon-v1.png" />
+    <link rel="apple-touch-icon" href="/public/eej-icon-v1.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>EEJ Register Portal</title>
+</head>
+
+<body>
+    <div id="app">
+        <div class="login-container">
+            <div class="brand-logo">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <div class="text-eej">EEJ</div>
+                    <div class="text-retailing">RETAILING</div>
+                    <div class="text-gas">GAS</div>
+                </div>
+            </div>
+
+            <h2 class="form-title">REGISTER PORTAL</h2>
+
+            <form class="login-form" id="registerForm">
+                <div class="form-group">
+                    <label for="fullname">Fullname:</label>
+                    <input type="text" id="fullname" name="fullname" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="gmail">Gmail:</label>
+                    <input type="email" id="gmail" name="gmail" required>
+                </div>
+
+
+
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password:</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required>
+                </div>
+
+                <button type="submit" class="btn-signin">Sign Up</button>
+            </form>
+
+            <div class="footer-link">
+                <span>Already have an account? </span>
+                <a href="/index.html">Sign In</a>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

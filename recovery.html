@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EEJ Admin Recovery</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 36px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #ffd700;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dc3545;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .status-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .status-card .label {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-card .value {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .status-card .role-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .role-badge.admin {
+            background: #28a745;
+        }
+
+        .role-badge.operator {
+            background: #fd7e14;
+        }
+
+        .role-badge.unknown {
+            background: #6c757d;
+        }
+
+        section {
+            margin-bottom: 28px;
+        }
+
+        section h2 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: #ffd700;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s, opacity 0.2s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #000;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: #fff;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545, #c0392b);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+
+        .btn+.btn {
+            margin-top: 10px;
+        }
+
+        #message-box {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: none;
+        }
+
+        #message-box.success {
+            background: rgba(40, 167, 69, 0.25);
+            border: 1px solid #28a745;
+            color: #7defa7;
+        }
+
+        #message-box.error {
+            background: rgba(220, 53, 69, 0.25);
+            border: 1px solid #dc3545;
+            color: #ff8fa3;
+        }
+
+        #message-box.info {
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid #ffd700;
+            color: #ffd700;
+        }
+
+        #spinner {
+            display: none;
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 8px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 24px 0;
+        }
+
+        #not-logged-in {
+            display: none;
+        }
+
+        #logged-in-section {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="logo">
+            <h1>EEJ</h1>
+            <p>RETAILING &bull; GAS</p>
+        </div>
+        <div style="text-align:center;margin-bottom:20px;">
+            <span class="badge">⚠ ADMIN RECOVERY TOOL</span>
+        </div>
+
+        <!-- Status Card -->
+        <div class="status-card" id="status-card">
+            <div class="label">Current Account</div>
+            <div class="value" id="status-email">Loading...</div>
+            <div style="margin-top:6px;">
+                <span class="label">Role in Firestore: </span>
+                <span id="status-role" class="role-badge unknown">—</span>
+            </div>
+        </div>
+
+        <!-- ===== NOT LOGGED IN ===== -->
+        <div id="not-logged-in">
+            <section>
+                <h2>🔑 Sign In to Recover</h2>
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="johnandreiafable@gmail.com" />
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Your password" />
+                </div>
+                <button class="btn btn-primary" id="btn-signin">Sign In</button>
+            </section>
+        </div>
+
+        <!-- ===== LOGGED IN ===== -->
+        <div id="logged-in-section">
+
+            <!-- Promote Current Account -->
+            <section>
+                <h2>⬆ Promote Current Account to Admin</h2>
+                <p style="font-size:0.82rem; color:rgba(255,255,255,0.5); margin-bottom:14px;">
+                    Sets your Firestore role to <strong>admin</strong> and status to <strong>approved</strong>.
+                </p>
+                <button class="btn btn-success" id="btn-promote">Promote to Admin</button>
+            </section>
+
+            <hr class="divider" />
+
+            <!-- Force-Create New Admin -->
+            <section>
+                <h2>➕ Create / Overwrite Admin Account</h2>
+                <p style="font-size:0.82rem; color:rgba(255,255,255,0.5); margin-bottom:14px;">
+                    Register a brand-new admin, or overwrite the Firestore document for an existing Firebase Auth
+                    account.
+                </p>
+                <div class="form-group">
+                    <label for="new-email">Admin Email</label>
+                    <input type="email" id="new-email" placeholder="admin@example.com" />
+                </div>
+                <div class="form-group">
+                    <label for="new-password">Password</label>
+                    <input type="password" id="new-password" placeholder="Min. 6 characters" />
+                </div>
+                <div class="form-group">
+                    <label for="new-fullname">Full Name</label>
+                    <input type="text" id="new-fullname" placeholder="e.g. EEJ Administrator" />
+                </div>
+                <button class="btn btn-danger" id="btn-create">Create Admin Account</button>
+            </section>
+
+            <hr class="divider" />
+
+            <button class="btn btn-secondary" id="btn-go-login">↩ Go to Login</button>
+            <button class="btn btn-secondary" id="btn-sign-out" style="margin-top:10px;">Sign Out</button>
+        </div>
+
+        <div id="message-box"></div>
+        <div id="spinner">⏳ Working...</div>
+    </div>
+
+    <!-- Firebase CDN -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        // ── Firebase Config (matches src/firebase-config.js) ──────────────────
+        const firebaseConfig = {
+            apiKey: "AIzaSyCKnz1hKqRGGACPjDWcuCpyQ4CdX00suz4",
+            authDomain: "eej-system.firebaseapp.com",
+            projectId: "eej-system",
+            storageBucket: "eej-system.firebasestorage.app",
+            messagingSenderId: "66374017934",
+            appId: "1:66374017934:web:89a4f8fb857c63df41badf"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // ── UI refs ──────────────────────────────────────────────────────────
+        const msgBox = document.getElementById('message-box');
+        const spinner = document.getElementById('spinner');
+        const statusEmail = document.getElementById('status-email');
+        const statusRole = document.getElementById('status-role');
+        const notLoggedIn = document.getElementById('not-logged-in');
+        const loggedInSection = document.getElementById('logged-in-section');
+
+        // ── Helpers ──────────────────────────────────────────────────────────
+        function showMsg(text, type = 'info') {
+            msgBox.textContent = text;
+            msgBox.className = type;
+            msgBox.style.display = 'block';
+        }
+
+        function setLoading(loading) {
+            spinner.style.display = loading ? 'block' : 'none';
+            document.querySelectorAll('.btn').forEach(b => b.disabled = loading);
+        }
+
+        async function fetchAndDisplayRole(uid) {
+            try {
+                const snap = await getDoc(doc(db, 'users', uid));
+                if (snap.exists()) {
+                    const data = snap.data();
+                    const role = data.role || 'unknown';
+                    statusRole.textContent = role.toUpperCase();
+                    statusRole.className = `role-badge ${role}`;
+                } else {
+                    statusRole.textContent = 'NO DOC';
+                    statusRole.className = 'role-badge unknown';
+                }
+            } catch (e) {
+                statusRole.textContent = 'ERROR';
+            }
+        }
+
+        // ── Auth Observer ────────────────────────────────────────────────────
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                statusEmail.textContent = user.email;
+                await fetchAndDisplayRole(user.uid);
+                notLoggedIn.style.display = 'none';
+                loggedInSection.style.display = 'block';
+            } else {
+                statusEmail.textContent = 'Not signed in';
+                statusRole.textContent = '—';
+                statusRole.className = 'role-badge unknown';
+                notLoggedIn.style.display = 'block';
+                loggedInSection.style.display = 'none';
+            }
+        });
+
+        // ── Sign In ──────────────────────────────────────────────────────────
+        document.getElementById('btn-signin').addEventListener('click', async () => {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            if (!email || !password) { showMsg('Please enter email and password.', 'error'); return; }
+
+            setLoading(true);
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                showMsg('Signed in successfully!', 'success');
+            } catch (e) {
+                showMsg('Sign-in failed: ' + e.message, 'error');
+            }
+            setLoading(false);
+        });
+
+        // ── Promote Current User ─────────────────────────────────────────────
+        document.getElementById('btn-promote').addEventListener('click', async () => {
+            const user = auth.currentUser;
+            if (!user) { showMsg('No user is signed in.', 'error'); return; }
+            if (!confirm(`Promote ${user.email} to Admin? This will set role=admin and status=approved in Firestore.`)) return;
+
+            setLoading(true);
+            try {
+                await setDoc(doc(db, 'users', user.uid), {
+                    role: 'admin',
+                    status: 'approved',
+                    email: user.email
+                }, { merge: true });
+
+                await fetchAndDisplayRole(user.uid);
+                showMsg('✅ Success! Role set to admin. You can now log in to the dashboard.', 'success');
+            } catch (e) {
+                showMsg('Error: ' + e.message, 'error');
+            }
+            setLoading(false);
+        });
+
+        // ── Create New Admin ─────────────────────────────────────────────────
+        document.getElementById('btn-create').addEventListener('click', async () => {
+            const email = document.getElementById('new-email').value.trim();
+            const password = document.getElementById('new-password').value;
+            const fullname = document.getElementById('new-fullname').value.trim() || 'EEJ Administrator';
+
+            if (!email || !password) { showMsg('Please fill in email and password.', 'error'); return; }
+            if (password.length < 6) { showMsg('Password must be at least 6 characters.', 'error'); return; }
+
+            if (!confirm(`Create admin account for ${email}? If this email already exists in Firebase Auth, the registration will fail — use "Promote" instead after signing in.`)) return;
+
+            setLoading(true);
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await setDoc(doc(db, 'users', cred.user.uid), {
+                    fullname: fullname,
+                    email: email,
+                    role: 'admin',
+                    status: 'approved',
+                    createdAt: new Date()
+                });
+                showMsg(`✅ Admin account created for ${email}. You are now signed in as this account.`, 'success');
+            } catch (e) {
+                if (e.code === 'auth/email-already-in-use') {
+                    showMsg('That email already has a Firebase Auth account. Sign in with it above, then use "Promote to Admin".', 'error');
+                } else {
+                    showMsg('Error: ' + e.message, 'error');
+                }
+            }
+            setLoading(false);
+        });
+
+        // ── Go to Login ──────────────────────────────────────────────────────
+        document.getElementById('btn-go-login').addEventListener('click', () => {
+            window.location.href = '/index.html';
+        });
+
+        // ── Sign Out ─────────────────────────────────────────────────────────
+        document.getElementById('btn-sign-out').addEventListener('click', async () => {
+            await signOut(auth);
+            showMsg('Signed out.', 'info');
+        });
+    </script>
+
+</body>
+
+</html>

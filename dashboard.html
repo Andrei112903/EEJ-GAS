@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/public/eej-icon-v1.png" />
+    <link rel="apple-touch-icon" href="/public/eej-icon-v1.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>EEJ Admin Dashboard</title>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar">
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/inventory.html">Inventory</a>
+            <a href="/reader.html">Reading</a>
+            <a href="/reports.html">Reports</a>
+            <a href="/accounts.html" id="nav-accounts" style="display: none;">Accounts</a>
+            <a href="/settings.html" id="nav-settings" style="display: none;">Settings</a>
+            <a href="#" id="logoutBtn" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">Logout</a>
+        </nav>
+        <div id="overlay"></div>
+
+        <!-- Dashboard Header -->
+        <header class="dashboard-header">
+            <button class="menu-btn">
+                <img src="/uploads/menu.png" alt="Menu" style="width: 24px; height: 24px; filter: invert(1);">
+                <!-- Assuming menu.png is black, inverting for white on blue if needed, or just use css shapes if png fails -->
+            </button>
+            <h1 class="dashboard-title">Admin Dashboard</h1>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="dashboard-content">
+            <div
+                style="background: #fff3cd; color: #856404; padding: 10px; border: 1px solid #ffeeba; margin-bottom: 20px; font-size: 0.8em; text-align: center;">
+                DEBUG: Role=<span id="debug-role">Loading...</span> | LS=<span id="debug-ls">Loading...</span>
+            </div>
+
+            <!-- Total Sales Card -->
+            <div class="dashboard-card">
+                <div class="card-icon blue-bg">
+                    <img src="/uploads/money.png" alt="Sales">
+                </div>
+                <div class="card-info">
+                    <h3>Total Sales</h3>
+                    <p class="card-value highlight-value" id="dash-total-sales">0.00</p>
+                </div>
+            </div>
+
+            <!-- Premium Sales Card -->
+            <div class="dashboard-card">
+                <div class="card-icon blue-bg">
+                    <!-- Premium -> Red (Forced) -->
+                    <img src="/uploads/fuel.png" alt="Premium"
+                        style="filter: sepia(100%) saturate(500%) hue-rotate(320deg);">
+                </div>
+                <div class="card-info">
+                    <h3>Total Liters Premium 1 Sold / Total Sales</h3>
+                    <p class="card-value" id="dash-premium-stats">LITERS 0 / PESOS 0.00</p>
+                </div>
+            </div>
+
+            <!-- Premium 2 Sales Card -->
+            <div class="dashboard-card">
+                <div class="card-icon blue-bg">
+                    <!-- Premium -> Red (Forced) -->
+                    <img src="/uploads/fuel.png" alt="Premium 2"
+                        style="filter: sepia(100%) saturate(500%) hue-rotate(320deg);">
+                </div>
+                <div class="card-info">
+                    <h3>Total Liters Premium 2 Sold / Total Sales</h3>
+                    <p class="card-value" id="dash-premium2-stats">LITERS 0 / PESOS 0.00</p>
+                </div>
+            </div>
+
+            <!-- Unleaded Sales Card -->
+            <div class="dashboard-card">
+                <div class="card-icon blue-bg">
+                    <!-- Unleaded -> Green (Forced) -->
+                    <img src="/uploads/fuel.png" alt="Unleaded"
+                        style="filter: sepia(100%) saturate(500%) hue-rotate(70deg);">
+                </div>
+                <div class="card-info">
+                    <h3>Total Liters Unleaded Sold / Total Sales</h3>
+                    <p class="card-value" id="dash-unleaded-stats">LITERS 0 / PESOS 0.00</p>
+                </div>
+            </div>
+
+            <!-- Total Gasoline Card -->
+            <div class="dashboard-card">
+                <div class="card-icon blue-bg">
+                    <img src="/uploads/gasoline-pump.png" alt="Gasoline">
+                </div>
+                <div class="card-info">
+                    <h3>Total Gasoline Liters Sold</h3>
+                    <p class="card-value highlight-value" id="dash-total-liters">0</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

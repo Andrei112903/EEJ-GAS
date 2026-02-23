@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/eej-icon-v1.png" />
+  <link rel="apple-touch-icon" href="/public/eej-icon-v1.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <title>EEJ Login Portal</title>
+</head>
+
+<body>
+  <div id="app">
+    <!-- Login Content directly here since this is login.html -->
+    <div class="login-container">
+      <div class="brand-logo">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="text-eej">EEJ</div>
+          <div class="text-retailing">RETAILING</div>
+          <div class="text-gas">GAS</div>
+        </div>
+      </div>
+
+      <h2 class="form-title">LOGIN PORTAL</h2>
+
+      <form class="login-form" id="loginForm">
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" placeholder="Email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+
+        <div class="form-group">
+          <label for="role">Role:</label>
+          <select id="role" name="role" required>
+            <option value="admin">Admin</option>
+            <option value="operator">Operator</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-signin">Sign In</button>
+      </form>
+
+      <div class="footer-link">
+        <span>Don't have an account? </span>
+        <a href="/register.html" id="createAccount">Create one</a>
+      </div>
+
+      <!-- PWA Install Button (Hidden by default) -->
+      <button id="installBtn"
+        style="display: none; margin: 20px auto; padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+        Install App
+      </button>
+      <p style="text-align: center; color: #888; font-size: 0.8rem; margin-top: 10px;">App Version: 1.5 (SW Removed)</p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+    });
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

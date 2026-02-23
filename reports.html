@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/public/eej-icon-v1.png" />
+    <link rel="apple-touch-icon" href="/public/eej-icon-v1.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>EEJ Reports</title>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar">
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/inventory.html">Inventory</a>
+            <a href="/reader.html">Reading</a>
+            <a href="/reports.html">Reports</a>
+            <a href="/accounts.html" id="nav-accounts" style="display: none;">Accounts</a>
+            <a href="/settings.html" id="nav-settings" style="display: none;">Settings</a>
+            <a href="#" id="logoutBtn" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1);">Logout</a>
+        </nav>
+        <div id="overlay"></div>
+
+        <!-- Dashboard Header -->
+        <header class="dashboard-header">
+            <button class="menu-btn">
+                <img src="/uploads/menu.png" alt="Menu">
+            </button>
+            <h1 class="dashboard-title">Reports</h1>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="dashboard-content">
+
+            <!-- Total Sales Today -->
+            <div class="dashboard-card">
+                <div class="card-icon blue-bg">
+                    <img src="/uploads/money.png" alt="Sales Today">
+                </div>
+                <div class="card-info">
+                    <h3>Total Sales Today</h3>
+                    <p class="card-value highlight-value" id="report-sales-today">0.00</p>
+                </div>
+            </div>
+
+            <!-- Premium Sales Today -->
+            <div class="dashboard-card">
+                <div class="card-icon blue-bg">
+                    <img src="/uploads/money.png" alt="Premium Sales">
+                </div>
+                <div class="card-info">
+                    <h3>Premium 1 Sales Today</h3>
+                    <p class="card-value highlight-value" id="report-premium-sales-today">0.00</p>
+                </div>
+            </div>
+
+            <!-- Premium 2 Sales Today -->
+            <div class="dashboard-card">
+                <div class="card-icon blue-bg">
+                    <img src="/uploads/money.png" alt="Premium 2 Sales">
+                </div>
+                <div class="card-info">
+                    <h3>Premium 2 Sales Today</h3>
+                    <p class="card-value highlight-value" id="report-premium2-sales-today">0.00</p>
+                </div>
+            </div>
+
+            <!-- Regular Sales Today -->
+            <div class="dashboard-card">
+                <div class="card-icon blue-bg">
+                    <img src="/uploads/money.png" alt="Regular Sales">
+                </div>
+                <div class="card-info">
+                    <h3>Regular Sales Today</h3>
+                    <p class="card-value highlight-value" id="report-regular-sales-today">0.00</p>
+                </div>
+            </div>
+
+            <!-- Total Revenue (All Time) -->
+            <div class="dashboard-card">
+                <div class="card-icon blue-bg">
+                    <!-- Reusing money icon or use a different one if available -->
+                    <img src="/uploads/money.png" alt="Total Revenue">
+                </div>
+                <div class="card-info">
+                    <h3>Total Revenue</h3>
+                    <p class="card-value highlight-value" id="report-total-revenue">0.00</p>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Detailed Reports Section -->
+        <section class="reports-tables" style="padding: 20px; max-width: 1200px; margin: 0 auto;">
+
+            <!-- All Sales Table -->
+            <div class="table-container"
+                style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px;">
+                <h3 style="margin-bottom: 15px; color: #333;">All Sales Today</h3>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #f8f9fa; text-align: left;">
+                            <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Time</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Type</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Liters</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-all-sales">
+                        <!-- Rows injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tables-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+
+                <!-- Premium Table -->
+                <div class="table-container"
+                    style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <h3 style="margin-bottom: 15px; color: #dc3545;">Premium 1 Sales Today</h3>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f8f9fa; text-align: left;">
+                                <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Time</th>
+                                <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Liters</th>
+                                <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-premium-sales">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Premium 2 Table -->
+                <div class="table-container"
+                    style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <h3 style="margin-bottom: 15px; color: #dc3545;">Premium 2 Sales Today</h3>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f8f9fa; text-align: left;">
+                                <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Time</th>
+                                <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Liters</th>
+                                <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-premium2-sales">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Regular/Unleaded Table -->
+                <div class="table-container"
+                    style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <h3 style="margin-bottom: 15px; color: #28a745;">Regular/Unleaded Sales Today</h3>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f8f9fa; text-align: left;">
+                                <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Time</th>
+                                <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Liters</th>
+                                <th style="padding: 12px; border-bottom: 2px solid #dee2e6;">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-regular-sales">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
